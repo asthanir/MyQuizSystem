@@ -1,0 +1,23 @@
+<h1>Create Account</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+Username:
+<input type="text" name="username">
+
+<br>
+
+Password:
+<input type="password" name="password">
+
+<br>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+<a href="/login/">Login</a>

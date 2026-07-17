@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Quiz</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🧠 Smart Quiz
+    </div>
+
+    <div class="nav-links">
+        <a href="/login/">Login</a>
+        <a href="/register/" class="btn-nav">Sign Up</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="badge">
+            ✨ SMART LEARNING PLATFORM
+        </div>
+
+        <h1>
+            Master Learning With
+            <span>Smart Quiz</span>
+        </h1>
+
+        <p>
+            Challenge yourself with interactive quizzes,
+            improve your knowledge, and track your learning
+            progress in real time.
+        </p>
+
+        <div class="buttons">
+            <a href="/register/" class="start-btn">
+                Start Learning →
+            </a>
+
+            <a href="/login/" class="login-btn">
+                Login
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="quiz-card">
+
+            <h2>📚 Quiz Categories</h2>
+
+            <ul>
+                <li>🏏 Sports Quiz</li>
+                <li>🔬 Science Quiz</li>
+                <li>➗ Mathematics Quiz</li>
+                <li>💻 Computer Quiz</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>10+</h2>
+        <p>Questions</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>4</h2>
+        <p>Categories</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>5+</h2>
+        <p>Attempts</p>
+    </div>
+
+</section>
+
+</body>
+</html>

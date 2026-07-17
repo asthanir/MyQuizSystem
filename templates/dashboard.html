@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🧠 Smart Quiz
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/login/">Logout</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="badge">
+            🎉 Welcome Back
+        </div>
+
+        <h1>
+            Smart Quiz
+            <span>Dashboard</span>
+        </h1>
+
+        <p>
+            Select a category below and test your knowledge.
+            Improve your skills through fun and engaging quizzes.
+        </p>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>🏏 Sports Quiz</h3>
+                <p>Test your sports knowledge.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔬 Science Quiz</h3>
+                <p>Explore scientific facts.</p>
+            </div>
+
+            <div class="card">
+                <h3>➗ Mathematics Quiz</h3>
+                <p>Challenge your calculations.</p>
+            </div>
+
+            <div class="card">
+                <h3>💻 Computer Quiz</h3>
+                <p>Learn technology concepts.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>11</h2>
+        <p>Total Questions</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>4</h2>
+        <p>Categories</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>0</h2>
+        <p>Your Attempts</p>
+    </div>
+
+</section>
+
+</body>
+</html>
