@@ -1,66 +1,105 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Online Quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Quiz</title>
 
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
+<nav class="navbar">
+    <div class="logo">🧠 Smart Quiz</div>
 
+    <div class="nav-links">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/login/" class="btn-nav">Logout</a>
+    </div>
+</nav>
 <div class="quiz-container">
 
-    <div class="quiz-header">
-        <h1>🧠 Online Quiz</h1>
-        <p>Answer all questions and test your knowledge</p>
-    </div>
-
+    <h1>🧠 Online Quiz</h1>
+    <p class="subtitle">
+        Answer all questions and test your knowledge
+    </p>
+    <div class="timer-box">
+    ⏱️ Time Left: <span id="timer">10:00</span>
+</div> 
     <form method="POST">
-
         {% csrf_token %}
 
         {% for q in questions %}
 
         <div class="question-card">
 
-            <h3>
-                {{forloop.counter}}. {{q.question}}
-            </h3>
+            <div class="question-number">
+                Question {{ forloop.counter }}
+            </div>
 
-            <label class="option-box">
-                <input type="radio" name="{{q.id}}" value="{{q.option1}}">
-                {{q.option1}}
-            </label>
+            <h3>{{ q.question }}</h3>
 
-            <label class="option-box">
-                <input type="radio" name="{{q.id}}" value="{{q.option2}}">
-                {{q.option2}}
-            </label>
+            <div class="options">
 
-            <label class="option-box">
-                <input type="radio" name="{{q.id}}" value="{{q.option3}}">
-                {{q.option3}}
-            </label>
+                <label>
+                    <input type="radio" name="{{ q.id }}" value="{{ q.option1 }}">
+                    {{ q.option1 }}
+                </label>
 
-            <label class="option-box">
-                <input type="radio" name="{{q.id}}" value="{{q.option4}}">
-                {{q.option4}}
-            </label>
+                <label>
+                    <input type="radio" name="{{ q.id }}" value="{{ q.option2 }}">
+                    {{ q.option2 }}
+                </label>
+
+                <label>
+                    <input type="radio" name="{{ q.id }}" value="{{ q.option3 }}">
+                    {{ q.option3 }}
+                </label>
+
+                <label>
+                    <input type="radio" name="{{ q.id }}" value="{{ q.option4 }}">
+                    {{ q.option4 }}
+                </label>
+
+            </div>
 
         </div>
 
         {% endfor %}
 
-        <div class="submit-section">
-            <button type="submit" class="submit-btn">
-                Submit Quiz
-            </button>
-        </div>
+        <button type="submit" class="submit-btn">
+            ✅ Submit Quiz
+        </button>
 
     </form>
 
 </div>
+    <script>
+let time = 600; // 10 minutes
+
+function updateTimer() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    document.getElementById("timer").textContent =
+        minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+    if (time <= 0) {
+        clearInterval(countdown);
+        alert("Time is up!");
+        document.querySelector("form").submit();
+    }
+
+    time--;
+}
+
+updateTimer(); // Show initial time immediately
+let countdown = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
 
 </body>
 </html>

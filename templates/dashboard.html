@@ -1,14 +1,16 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Quiz Dashboard</title>
 
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-
 <body>
 
+<!-- Navbar -->
 <nav class="navbar">
 
     <div class="logo">
@@ -17,11 +19,12 @@
 
     <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/login/">Logout</a>
+        <a href="/login/" class="btn-nav">Logout</a>
     </div>
 
 </nav>
 
+<!-- Hero Section -->
 <section class="hero">
 
     <div class="hero-left">
@@ -36,8 +39,7 @@
         </h1>
 
         <p>
-            Select a category below and test your knowledge.
-            Improve your skills through fun and engaging quizzes.
+            Select a category below and improve your knowledge with interactive quizzes.
         </p>
 
     </div>
@@ -49,29 +51,36 @@
             <div class="card">
                 <h3>🏏 Sports Quiz</h3>
                 <p>Test your sports knowledge.</p>
+                
             </div>
 
             <div class="card">
                 <h3>🔬 Science Quiz</h3>
                 <p>Explore scientific facts.</p>
+                
             </div>
 
             <div class="card">
                 <h3>➗ Mathematics Quiz</h3>
                 <p>Challenge your calculations.</p>
+                
             </div>
 
             <div class="card">
                 <h3>💻 Computer Quiz</h3>
                 <p>Learn technology concepts.</p>
+                
             </div>
-
+            <div class="start-quiz-container">
+    <a href="/quiz/" class="big-start-btn">🚀 START QUIZ</a>
+</div>
         </div>
 
     </div>
 
 </section>
 
+<!-- Statistics -->
 <section class="stats">
 
     <div class="stat-card">
